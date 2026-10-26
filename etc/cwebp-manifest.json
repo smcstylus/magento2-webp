@@ -1,0 +1,16 @@
+[
+    {
+        "version": "1.6.0",
+        "url": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0-linux-x86-64.tar.gz",
+        "tarballSha256": "1c5ffab71efecefa0e3c23516c3a3a1dccb45cc310ae1095c6f14ae268e38067",
+        "member": "libwebp-1.6.0-linux-x86-64/bin/cwebp",
+        "binarySha256": "5ac7ece6bdda1587f3c169ce74ab2734994f9d14e07fc5358208443c1b29edec"
+    },
+    {
+        "version": "1.5.0",
+        "url": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.5.0-linux-x86-64.tar.gz",
+        "tarballSha256": "f4bf49f85991f50e86a5404d16f15b72a053bb66768ed5cc0f6d042277cc2bb8",
+        "member": "libwebp-1.5.0-linux-x86-64/bin/cwebp",
+        "binarySha256": "3f7c790f922b9417031180e33ed3ccfab5f2c543829d7915e2953f8419a81422"
+    }
+]

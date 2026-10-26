@@ -1,0 +1,223 @@
+SMCstylus WebP - About,SMCstylus WebP - Despre
+SMCstylus WebP - Help,SMCstylus WebP - Ajutor
+What it does,Ce face
+Overview,Prezentare generală
+SMCstylus WebP,SMCstylus WebP
+General,General
+Serve Images as WebP,Servește imaginile ca WebP
+Pages are rewritten to a picture element only for images whose WebP copy already exists; nothing is converted while a page is built.,Paginile sunt rescrise cu element picture doar pentru imaginile a căror copie WebP există deja; nimic nu se convertește în timpul construirii paginii.
+WebP Quality,Calitate WebP
+40 to 95. Applies to images converted from now on.,De la 40 la 95. Se aplică imaginilor convertite de acum încolo.
+Conversion,Conversie
+Seconds per Cron Run,Secunde per rulare cron
+5 to 55. The cron job stops starting new files once this time is used.,De la 5 la 55. Sarcina cron nu mai începe fișiere noi după ce acest timp s-a consumat.
+Stop Below This Free Disk Space (MB),Oprește sub acest spațiu liber pe disc (MB)
+"Conversion pauses, and says so in the log, when the disk has less free space than this.","Conversia se oprește, și o spune în jurnal, când discul are mai puțin spațiu liber decât acesta."
+Page Rewrite,Rescrierea paginilor
+AJAX Blocks to Rewrite,Blocuri AJAX de rescris
+"Layout block names, comma separated, whose HTML is loaded by AJAX and rewritten too.","Numele blocurilor de layout, separate prin virgulă, al căror HTML este încărcat prin AJAX și rescris și el."
+WebP,WebP
+Configuration,Configurare
+Help,Ajutor
+About,Despre
+About Page,Pagina Despre
+On this store,Pe acest magazin
+WebP through a picture element,WebP printr-un element picture
+"Every jpg and png image under pub/media on a page gets a WebP source; the original img stays as it was, so older browsers and crawlers see the same page.","Fiecare imagine jpg și png din pub/media de pe o pagină primește o sursă WebP; img-ul original rămâne cum era, deci browserele vechi și crawlerele văd aceeași pagină."
+Nothing is converted while a page is built,Nimic nu se convertește cât se construiește o pagină
+"A background job writes the WebP copy next to the image. A page uses it only once it exists, so pages are never slowed down.","O sarcină din fundal scrie copia WebP lângă imagine. O pagină o folosește abia după ce există, deci paginile nu sunt niciodată încetinite."
+Per store view,Pe vizualizare de magazin
+One switch for each store view; off leaves the page as it would be without the module.,Un comutator pentru fiecare vizualizare de magazin; oprit lasă pagina așa cum ar fi fără modul.
+Three converters,Trei convertoare
+"The cwebp on the server, a cwebp the module downloads and checks, or PHP GD, in that order.","cwebp de pe server, un cwebp descărcat și verificat de modul, sau PHP GD, în această ordine."
+Adopts existing WebP files,Adoptă fișierele WebP existente
+"The WebP files an older module left next to the images are linked as they are, without encoding them again.","Fișierele WebP lăsate lângă imagini de un modul mai vechi sunt legate așa cum sunt, fără a fi codate din nou."
+Safe by construction,Sigur prin construcție
+"Only jpg and png files outside the private media folders, with limits on size, time and disk; the original file is never changed.","Doar fișiere jpg și png din afara folderelor media private, cu limite de mărime, timp și disc; fișierul original nu este niciodată modificat."
+Per-image opt-out,Excludere imagine cu imagine
+An img with the class no-webp or the attribute data-no-webp is left alone.,Un img cu clasa no-webp sau cu atributul data-no-webp este lăsat neatins.
+Pick the converter,Alege convertorul
+Nothing to do when the server has cwebp. Otherwise run bin/magento smcstylus:webp:install-cwebp to download a checked copy; PHP GD is used when neither is available.,Nu e nimic de făcut dacă serverul are cwebp. Altfel rulează bin/magento smcstylus:webp:install-cwebp ca să descarci o copie verificată; PHP GD se folosește când niciunul nu e disponibil.
+Adopt existing WebP files,Adoptă fișierele WebP existente
+"If an older WebP module left x.webp files next to the images, run bin/magento smcstylus:webp:adopt --dry-run, then without --dry-run. No file is copied.","Dacă un modul WebP mai vechi a lăsat fișiere x.webp lângă imagini, rulează bin/magento smcstylus:webp:adopt --dry-run, apoi fără --dry-run. Nu se copiază niciun fișier."
+Convert the important folders,Convertește folderele importante
+Run bin/magento smcstylus:webp:convert --path=wysiwyg --path=logo. Other images are queued as pages show them and converted by cron.,Rulează bin/magento smcstylus:webp:convert --path=wysiwyg --path=logo. Celelalte imagini sunt puse la coadă când paginile le afișează și sunt convertite de cron.
+Turn it on per store view,Activează pe vizualizare de magazin
+"Set Serve Images as WebP to Yes on one store view, clean the page cache and look at the page source.","Setează Servește imaginile ca WebP pe Da la o vizualizare de magazin, curăță cache-ul de pagini și uită-te în sursa paginii."
+Open the configuration,Deschide configurația
+Watch the first days,Urmărește primele zile
+"This page shows the backlog and the last run; bin/magento smcstylus:webp:status shows more, and the log is var/log/smcstylus_webp.log.","Această pagină arată coada și ultima rulare; bin/magento smcstylus:webp:status arată mai mult, iar jurnalul este var/log/smcstylus_webp.log."
+WebP is off on every store view,WebP este oprit pe toate vizualizările de magazin
+Pages are served exactly as they would be without the module. Turn it on per store view in the configuration.,Paginile sunt servite exact așa cum ar fi fără modul. Activează-l pe vizualizare de magazin în configurație.
+WebP is on for %1 of %2 store views,WebP este activ pe %1 din %2 vizualizări de magazin
+PHP GD can write WebP,PHP GD poate scrie WebP
+PHP GD cannot write WebP,PHP GD nu poate scrie WebP
+Nothing can convert images here: enable GD with WebP support or proc_open.,Aici nimic nu poate converti imagini: activează GD cu suport WebP sau proc_open.
+"Programs can be started, so cwebp can be used.","Se pot porni programe, deci cwebp poate fi folosit."
+"Starting programs is disabled in PHP, so only GD is used.","Pornirea programelor este dezactivată în PHP, deci se folosește doar GD."
+The conversion backlog cannot be read,Coada de conversie nu poate fi citită
+Run bin/magento setup:upgrade to create its table.,Rulează bin/magento setup:upgrade ca să-i creezi tabela.
+"%1 waiting, %2 converted","%1 în așteptare, %2 convertite"
+"%1 failed, %2 left as they are because the WebP was not smaller, %3 refused. %4 saved so far.","%1 eșuate, %2 lăsate așa cum sunt pentru că WebP nu era mai mic, %3 refuzate. %4 economisiți până acum."
+Converter: not chosen yet,Convertor: încă nealeasă
+The first conversion run of the cron job chooses it.,Îl alege prima rulare de conversie a job-ului cron.
+cwebp of the server,cwebp-ul serverului
+cwebp downloaded by the module,cwebp descărcat de modul
+your own cwebp,cwebp-ul tău
+PHP GD,PHP GD
+Converter in use: %1,Convertor folosit: %1
+"Slower than cwebp, but needs nothing installed.","Mai lent decât cwebp, dar nu cere nimic instalat."
+No reason was recorded.,Nu s-a înregistrat niciun motiv.
+The last cwebp download failed,Ultima descărcare cwebp a eșuat
+The copy installed before is still in place.,Copia instalată înainte este încă la locul ei.
+A downloaded cwebp is in place,Un cwebp descărcat este la locul lui
+No downloaded cwebp,Niciun cwebp descărcat
+Optional: bin/magento smcstylus:webp:install-cwebp downloads a checked copy.,Opțional: bin/magento smcstylus:webp:install-cwebp descarcă o copie verificată.
+The conversion job has not run yet,Job-ul de conversie nu a rulat încă
+Cron converts the waiting images every minute; check that the Magento cron runs.,Cron convertește imaginile în așteptare în fiecare minut; verifică dacă cron-ul Magento rulează.
+nothing left to do,nu mai e nimic de făcut
+the time limit,limita de timp
+the file limit,limita de fișiere
+low disk space,spațiu pe disc scăzut
+another run,o altă rulare
+"%1 converted, %2 failed, stopped by %3 after %4 s.","%1 convertite, %2 eșuate, oprit de %3 după %4 s."
+That was more than 30 minutes ago while images wait: is the cron running?,"Asta a fost acum mai mult de 30 de minute, cât timp imagini așteaptă: rulează cron-ul?"
+Last conversion run: %1,Ultima rulare de conversie: %1
+Conversion paused: low disk space,Conversie întreruptă: spațiu pe disc scăzut
+%1 MB free under pub/media; conversion resumes above %2 MB.,%1 MB liberi sub pub/media; conversia reia peste %2 MB.
+Free disk space is unknown,Spațiul liber pe disc este necunoscut
+%1 MB free on the media disk,%1 MB liberi pe discul media
+Conversion pauses below %1 MB.,Conversia se oprește sub %1 MB.
+"The module serves the images of pub/media as WebP, which is usually smaller than the JPEG or PNG it comes from. It does so without ever converting an image while a page is built: a background job writes a WebP copy next to each image, and a page is rewritten to use that copy only when it exists.","Modulul servește imaginile din pub/media ca WebP, de obicei mai mic decât JPEG-ul sau PNG-ul de la care provine. O face fără a converti vreodată o imagine în timp ce se construiește o pagină: o sarcină din fundal scrie o copie WebP lângă fiecare imagine, iar o pagină este rescrisă ca să folosească acea copie doar când există."
+"The copy is called the twin of the image. It has the name of the image plus .webp, in the same folder: a/b/photo.jpg has the twin a/b/photo.jpg.webp, and logo.png has logo.png.webp. A jpg and a png with the same base name never share a twin.","Copia se numește gemenul imaginii. Are numele imaginii plus .webp, în același folder: a/b/photo.jpg are gemenul a/b/photo.jpg.webp, iar logo.png are logo.png.webp. Un jpg și un png cu același nume de bază nu împart niciodată un gemen."
+"On the page each image becomes a picture element with a WebP source, and the original img tag inside it stays exactly as it was. Browsers that read WebP take the source; older browsers, crawlers and feeds keep using the img.","În pagină fiecare imagine devine un element picture cu o sursă WebP, iar eticheta img originală din el rămâne exact cum era. Browserele care citesc WebP iau sursa; browserele vechi, crawlerele și feed-urile continuă să folosească img-ul."
+How it works,Cum funcționează
+"A store view page is built. The module looks at every img in the body whose src points into pub/media and ends in .jpg, .jpeg or .png. It only checks whether the twin file exists and is fresh.","Se construiește o pagină a unei vizualizări de magazin. Modulul se uită la fiecare img din corp al cărui src arată în pub/media și se termină în .jpg, .jpeg sau .png. Verifică doar dacă fișierul gemen există și este proaspăt."
+"Where the twin exists, the img is wrapped in a picture element. Where it does not, the img is left alone and the image is put in the backlog (at most 50 images per page, in one database statement).","Unde gemenul există, img-ul este învelit într-un element picture. Unde nu, img-ul este lăsat neatins, iar imaginea este pusă în coadă (cel mult 50 de imagini pe pagină, într-o singură instrucțiune de bază de date)."
+"Cron runs the conversion job every minute. It takes the waiting images, converts them one by one within the time limit of the settings, and records the result.","Cron rulează job-ul de conversie în fiecare minut. Ia imaginile în așteptare, le convertește pe rând în limita de timp din setări și înregistrează rezultatul."
+"The next time the page is built, the twin is there and the picture element appears. Because Magento stores the page in the full page cache after the rewrite, a cached page costs nothing extra.","Data viitoare când pagina este construită, gemenul există și apare elementul picture. Fiindcă Magento păstrează pagina în cache-ul de pagini după rescriere, o pagină din cache nu costă nimic în plus."
+"A twin is fresh when it exists, is not empty and is not older than its image. When an image is replaced, its old twin is ignored, the image goes back to the backlog and cron writes a new twin.","Un gemen este proaspăt când există, nu este gol și nu este mai vechi decât imaginea lui. Când o imagine este înlocuită, vechiul gemen este ignorat, imaginea revine în coadă, iar cron scrie un gemen nou."
+A new image therefore shows as a plain img once: until cron has converted it and the page is built again. Clean the page cache to see it sooner.,O imagine nouă apare deci o dată ca img simplu: până când cron o convertește și pagina este construită din nou. Curăță cache-ul de pagini ca să o vezi mai repede.
+Getting started,Primii pași
+Make sure the Magento cron runs. Check the About page after a few minutes: it shows the last conversion run.,Asigură-te că cron-ul Magento rulează. Verifică pagina About după câteva minute: arată ultima rulare de conversie.
+"Optional: bin/magento smcstylus:webp:status shows which converter would be used. If it says gd and the server has no cwebp, bin/magento smcstylus:webp:install-cwebp downloads a checked copy.","Opțional: bin/magento smcstylus:webp:status arată ce convertor ar fi folosit. Dacă spune gd și serverul nu are cwebp, bin/magento smcstylus:webp:install-cwebp descarcă o copie verificată."
+"If an older WebP module left x.webp files next to the images, adopt them: bin/magento smcstylus:webp:adopt --dry-run, then without --dry-run.","Dacă un modul WebP mai vechi a lăsat fișiere x.webp lângă imagini, adoptă-le: bin/magento smcstylus:webp:adopt --dry-run, apoi fără --dry-run."
+"Queue the folders that matter now, for example bin/magento smcstylus:webp:convert --path=wysiwyg --path=logo. Everything else is queued by the pages that show it.","Pune acum la coadă folderele care contează, de exemplu bin/magento smcstylus:webp:convert --path=wysiwyg --path=logo. Restul sunt puse la coadă de paginile care le afișează."
+"Set Serve Images as WebP to Yes on one store view (configuration scope: store view), save, and clean the config and full_page caches. Check the page source for picture elements.","Setează Servește imaginile ca WebP pe Da la o vizualizare de magazin (domeniu de configurare: vizualizare de magazin), salvează și curăță cache-urile config și full_page. Verifică în sursa paginii elementele picture."
+"Repeat for the other store views. To go back, set it to No and clean the full_page cache; the pages are then identical to those without the module.","Repetă pentru celelalte vizualizări de magazin. Ca să te întorci, setează pe Nu și curăță cache-ul full_page; paginile sunt atunci identice cu cele fără modul."
+"The web server must send .webp files as image/webp. Most setups already do; if not, add the type for .webp to the media folder rules.","Serverul web trebuie să trimită fișierele .webp ca image/webp. Cele mai multe configurații o fac deja; dacă nu, adaugă tipul pentru .webp în regulile folderului media."
+Settings,Setări
+Stores > Configuration > SMCstylus > SMCstylus WebP.,Magazine > Configurare > SMCstylus > SMCstylus WebP.
+Setting,Setare
+Default,Implicit
+No,Nu
+"Store view scope. Turns the page rewrite on or off, and the recording of images that still lack a twin. Off leaves the page as it would be without the module.",Domeniu: vizualizare de magazin. Pornește sau oprește rescrierea paginilor și înregistrarea imaginilor care încă nu au gemen. Oprit lasă pagina așa cum ar fi fără modul.
+40 to 95. Used for images converted from now on; existing twins are not encoded again.,40 – 95. Folosită pentru imaginile convertite de acum înainte; gemenii existenți nu sunt codați din nou.
+5 to 55. The time one cron run may spend; it stops starting new files after that. At most 300 files are converted per run.,5 – 55. Timpul pe care îl poate folosi o rulare cron; după aceea nu mai începe fișiere noi. Se convertesc cel mult 300 de fișiere pe rulare.
+"Conversion pauses, with one line in the log, when the disk of pub/media has less free space than this, and resumes by itself.","Conversia se oprește, cu o linie în jurnal, când discul lui pub/media are mai puțin spațiu liber decât atât, și reia singură."
+"Layout block names, comma separated, whose HTML is loaded by AJAX (layered navigation, search) and rewritten too. Empty turns it off.","Nume de blocuri de layout, separate prin virgulă, al căror HTML este încărcat prin AJAX (navigare pe straturi, căutare) și rescris și el. Gol îl oprește."
+Converters,Convertoare
+"The first one that works is used, in this order:","Se folosește primul care funcționează, în această ordine:"
+"A cwebp installed on the server (/usr/bin, /usr/local/bin or the PATH).","Un cwebp instalat pe server (/usr/bin, /usr/local/bin sau PATH)."
+"A cwebp the module downloaded with install-cwebp (libwebp 1.6.0, then 1.5.0, from the official download site, checked against a pinned SHA-256), or, when a custom cwebp is set in app/etc/env.php, that binary instead; it needs its SHA-256.","Un cwebp descărcat de modul cu install-cwebp (libwebp 1.6.0, apoi 1.5.0, de pe site-ul oficial de descărcare, verificat cu un SHA-256 fixat) sau, când un cwebp personalizat este setat în app/etc/env.php, acel executabil în loc; are nevoie de SHA-256-ul lui."
+"PHP GD with WebP support. Slower than cwebp, and it needs no program installed.",PHP GD cu suport WebP. Mai lent decât cwebp și nu cere niciun program instalat.
+"A binary that does not answer -version is skipped. If PHP cannot start programs (proc_open is disabled), only GD is used, and install-cwebp stops before downloading anything. A downloaded or custom binary runs only when its SHA-256 matches; the cwebp of the server (/usr/bin, /usr/local/bin, PATH) is used as installed, after the -version check. The module never uses a binary from vendor or pub.","Un executabil care nu răspunde la -version este ignorat. Dacă PHP nu poate porni programe (proc_open este dezactivat), se folosește doar GD, iar install-cwebp se oprește înainte să descarce ceva. Un executabil descărcat sau personalizat rulează doar dacă SHA-256 se potrivește; cwebp-ul serverului (/usr/bin, /usr/local/bin, PATH) se folosește așa cum este instalat, după verificarea -version. Modulul nu folosește niciodată un executabil din vendor sau pub."
+"A custom cwebp is set only in app/etc/env.php, by someone with shell access, and on purpose not in the admin: whoever can open the admin configuration must not be able to make the server run a program. Add this, with the SHA-256 of the binary (sha256sum /home/<user>/bin/cwebp):","Un cwebp personalizat se setează doar în app/etc/env.php, de cineva cu acces la shell, și intenționat nu din admin: cine poate deschide configurația din admin nu trebuie să poată face serverul să ruleze un program. Adaugă aceasta, cu SHA-256 al executabilului (sha256sum /home/<user>/bin/cwebp):"
+"The About page shows the converter the last conversion run used, and the result of the last download separately: a failed download does not hide a copy that still works.","Pagina About arată convertorul folosit de ultima rulare de conversie și, separat, rezultatul ultimei descărcări: o descărcare eșuată nu ascunde o copie care încă funcționează."
+Commands,Comenzi
+Command,Comandă
+"Shows the converter in use, the downloaded cwebp, GD, the store views, the backlog, the last run, the disk and, for each folder of the product image cache, how many images and twins there are. Changes nothing.","Arată convertorul folosit, cwebp-ul descărcat, GD, vizualizările de magazin, coada, ultima rulare, discul și, pentru fiecare folder din cache-ul de imagini de produs, câte imagini și câți gemeni sunt. Nu schimbă nimic."
+"Downloads, checks and tests the pinned cwebp into var/smcstylus/webp/bin. --remove deletes it. Only from the command line, never from a web request.","Descarcă, verifică și testează cwebp-ul fixat în var/smcstylus/webp/bin. --remove îl șterge. Doar din linia de comandă, niciodată dintr-o cerere web."
+Adopts the WebP files an older module left next to the images. See the next section.,Adoptă fișierele WebP lăsate lângă imagini de un modul mai vechi. Vezi secțiunea următoare.
+"Without --path it converts the backlog now (120 seconds and 500 files by default). With --path it first queues the images of those folders under pub/media that have no twin; a folder that does not exist is skipped with a warning. --retry-failed puts failed, not-smaller and refused images back in the queue. It takes the same lock as cron, so two runs never overlap.","Fără --path convertește acum coada (implicit 120 de secunde și 500 de fișiere). Cu --path pune mai întâi la coadă imaginile fără gemen din acele foldere de sub pub/media; un folder care nu există este sărit, cu un avertisment. --retry-failed readuce în coadă imaginile eșuate, cele care nu ar fi ieșit mai mici și cele refuzate. Ia același lock ca cron-ul, deci două rulări nu se suprapun niciodată."
+adopt and convert accept --dry-run and report what they would do. Exit code 0 means success.,adopt și convert acceptă --dry-run și raportează ce ar face. Codul de ieșire 0 înseamnă succes.
+Adopting WebP files of an older module,Adoptarea fișierelor WebP ale unui modul mai vechi
+"Some modules write photo.webp next to photo.jpg. adopt reuses those files without encoding them again, in two phases.","Unele module scriu photo.webp lângă photo.jpg. adopt refolosește acele fișiere fără a le codifica din nou, în două faze."
+Phase 1: link,Faza 1: legare
+"smcstylus:webp:adopt makes a hard link photo.jpg.webp to each photo.webp (no data is copied; it takes seconds) and records it in the backlog as done. It adopts only files that are valid WebP, not empty, not older than the image, smaller than the image, with the same width and height, and that have a single jpg or png parent. Files that do not qualify are reported and never changed. By default it looks in catalog/product/cache, wysiwyg, logo, smcstylus and amasty; --path chooses other folders.","smcstylus:webp:adopt face un hard link photo.jpg.webp către fiecare photo.webp (nu se copiază date; durează secunde) și îl înregistrează în coadă ca terminat. Adoptă doar fișierele care sunt WebP valid, nu sunt goale, nu sunt mai vechi decât imaginea, sunt mai mici decât imaginea, au aceeași lățime și înălțime ca ea și au un singur părinte jpg sau png. Fișierele care nu se potrivesc sunt raportate și nu sunt niciodată modificate. Implicit caută în catalog/product/cache, wysiwyg, logo, smcstylus și amasty; --path alege alte foldere."
+Phase 2: drop the old names (optional),Faza 2: șterge numele vechi (opțional)
+"smcstylus:webp:adopt --drop-legacy removes the old photo.webp names, but only under catalog/product/cache, where Magento generates the files and no content links to them. Elsewhere it reports kept-outside-cache and removes nothing. Files that are invalid, ambiguous or not adopted are never deleted. The hard links cost no disk space, so this phase can be skipped.","smcstylus:webp:adopt --drop-legacy șterge vechile nume photo.webp, dar doar sub catalog/product/cache, unde Magento generează fișierele și niciun conținut nu trimite spre ele. În altă parte raportează kept-outside-cache și nu șterge nimic. Fișierele invalide, ambigue sau neadoptate nu sunt niciodată șterse. Hard link-urile nu costă spațiu pe disc, deci această fază poate fi sărită."
+"Run phase 2 only after the older WebP module is disabled on every store view. Then clean the full_page cache and purge the CDN, because pages and external links may still point to the old names.","Rulează faza 2 doar după ce modulul WebP mai vechi este dezactivat pe toate vizualizările de magazin. Apoi curăță cache-ul full_page și golește CDN-ul, pentru că paginile și linkurile externe pot indica încă spre numele vechi."
+Leaving an image out,Excluderea unei imagini
+"An img with the class no-webp (any case, among other classes) or with the attribute data-no-webp is never wrapped, never put in the backlog and never converted.","Un img cu clasa no-webp (indiferent de majuscule, printre alte clase) sau cu atributul data-no-webp nu este niciodată învelit, pus în coadă sau convertit."
+What is rewritten and what is not,Ce este rescris și ce nu
+"Rewritten: img tags in the body of storefront pages, and the HTML of the AJAX blocks named in the settings, whose src is a jpg, jpeg or png of this store pub/media.","Rescris: etichetele img din corpul paginilor din magazin și HTML-ul blocurilor AJAX numite în setări, al căror src este un jpg, jpeg sau png din pub/media al acestui magazin."
+"Left alone, always:",Lăsate mereu neatinse:
+"The head, scripts, styles, comments, and img tags already inside a picture element.","Head-ul, scripturile, stilurile, comentariile și etichetele img deja aflate într-un element picture."
+"og:image and structured data, e-mails, the admin, REST and GraphQL responses, and the media resizer get.php.","og:image și datele structurate, e-mailurile, adminul, răspunsurile REST și GraphQL și get.php, redimensionatorul de media."
+"An img with srcset or sizes, with a src that has a query string, that points to another host, or is an svg, gif or webp.","Un img cu srcset sau sizes, cu un src care are query string, care arată spre alt host sau este svg, gif ori webp."
+"Pages whose body is over 2 MB, and img tags over 4096 bytes.",Paginile cu corpul de peste 2 MB și etichetele img de peste 4096 de octeți.
+"Images in the private media folders: customer, customer_address, downloadable, custom_options, import, tmp and captcha.","Imaginile din folderele media private: customer, customer_address, downloadable, custom_options, import, tmp și captcha."
+"If anything goes wrong while rewriting, the original HTML is sent and one warning is logged.","Dacă ceva nu merge la rescriere, se trimite HTML-ul original și se scrie un avertisment în jurnal."
+For theme developers,Pentru dezvoltatorii de teme
+"Markup that is not part of a page body, or that a template builds itself, can use the Picture view model of this module (ViewModel/Picture.php). Its methods are isEnabled(), twinUrl($url), which returns the URL of the fresh twin or null, and picture($imgTag), which returns the img wrapped in a picture element or unchanged. Images already in a picture element are never wrapped twice.","Markup-ul care nu face parte din corpul unei pagini sau pe care un template îl construiește singur poate folosi view model-ul Picture al acestui modul (ViewModel/Picture.php). Metodele lui sunt isEnabled(), twinUrl($url), care returnează URL-ul gemenului proaspăt sau null, și picture($imgTag), care returnează img-ul învelit într-un element picture sau neschimbat. Imaginile deja aflate într-un element picture nu sunt niciodată învelite de două ori."
+"The module adds the smc_webp argument (this view model) to the product.info.media.image block of the product page, so a theme template reads $block->getData('smc_webp') and must null-check it: without the module, or with it disabled, the value is null and the template prints the plain img.","Modulul adaugă argumentul smc_webp (acest view model) blocului product.info.media.image din pagina de produs; un șablon de temă citește $block->getData('smc_webp') și trebuie să verifice null: fără modul, sau cu modulul dezactivat, valoarea este null și șablonul afișează img simplu."
+"The module adds no JavaScript, no inline script or style and no storefront route, and leaves loading and fetchpriority to the theme.","Modulul nu adaugă JavaScript, scripturi sau stiluri inline ori rute în magazin și lasă loading și fetchpriority în seama temei."
+Safety limits,Limite de siguranță
+"Paths from URLs are checked against the media folder and the private folders before anything is read, and again before anything is written.",Căile din URL-uri sunt verificate față de folderul media și de folderele private înainte de orice citire și încă o dată înainte de orice scriere.
+"A twin is written to a temporary file in the same folder, checked (not empty, a real WebP, smaller than 95% of the image) and renamed into place. An existing twin is never deleted first, and the original image is never changed.","Un gemen se scrie într-un fișier temporar din același folder, este verificat (nu e gol, e un WebP real, sub 95% din imagine) și mutat la locul lui. Un gemen existent nu este șters niciodată dinainte, iar imaginea originală nu este niciodată modificată."
+A WebP that would not be smaller than the image is not kept; the image is remembered as left as it is until it changes.,Un WebP care nu ar fi mai mic decât imaginea nu este păstrat; imaginea este reținută ca lăsată așa cum e până se schimbă.
+Images larger than 6000 pixels on a side or 36 megapixels are refused.,Imaginile mai mari de 6000 de pixeli pe o latură sau de 36 de megapixeli sunt refuzate.
+"One conversion run at a time, a time budget, nice priority, a free disk floor, and a failed image is retried three times, an hour apart.","O singură rulare de conversie odată, un buget de timp, prioritate nice, un prag de spațiu liber pe disc, iar o imagine eșuată este reîncercată de trei ori, la o oră distanță."
+Temporary files older than an hour left by a killed process are removed by the next run.,"Fișierele temporare mai vechi de o oră, rămase de la un proces oprit forțat, sunt șterse la rularea următoare."
+Troubleshooting,Depanare
+What you see,Ce vezi
+Why and what to do,De ce și ce poți face
+No picture element in the page source,Niciun element picture în sursa paginii
+"Check that Serve Images as WebP is Yes for that store view and the full_page cache was cleaned. Then check that the image has a twin (bin/magento smcstylus:webp:status), that it is a jpg or png under pub/media, and that its img has no srcset, sizes or no-webp.","Verifică dacă Servește imaginile ca WebP este Da pentru acea vizualizare de magazin și dacă cache-ul full_page a fost curățat. Apoi verifică dacă imaginea are un gemen (bin/magento smcstylus:webp:status), dacă este un jpg sau png din pub/media și dacă img-ul ei nu are srcset, sizes sau no-webp."
+Images stay waiting,Imaginile rămân în așteptare
+"The About page shows the last run. If there is none or it is old, the Magento cron is not running. If it says low disk space, free up space or lower the floor in the settings.","Pagina About arată ultima rulare. Dacă nu există sau este veche, cron-ul Magento nu rulează. Dacă spune spațiu pe disc scăzut, eliberează spațiu sau coboară pragul din setări."
+Failed images,Imagini eșuate
+The reason is in var/log/smcstylus_webp.log. After fixing it run bin/magento smcstylus:webp:convert --retry-failed.,"Motivul este în var/log/smcstylus_webp.log. După ce îl rezolvi, rulează bin/magento smcstylus:webp:convert --retry-failed."
+An image stays a plain img although it was converted,O imagine rămâne un img simplu deși a fost convertită
+"Its WebP would not have been smaller, so it is left as it is until the image changes, or until you lower the quality and run bin/magento smcstylus:webp:convert --retry-failed.","WebP-ul ei nu ar fi ieșit mai mic, așa că rămâne cum este până se schimbă imaginea sau până cobori calitatea și rulezi bin/magento smcstylus:webp:convert --retry-failed."
+install-cwebp fails,install-cwebp eșuează
+"The download is for 64-bit Linux and is tested after it is downloaded. If it cannot run on this server, set your own cwebp in app/etc/env.php with its SHA-256 (see Converters), or leave it: GD works without it. With proc_open disabled it stops at once.","Descărcarea este pentru Linux pe 64 de biți și este testată după ce e descărcată. Dacă nu poate rula pe acest server, setează propriul cwebp în app/etc/env.php cu SHA-256-ul lui (vezi Convertoare) sau las-o așa: GD funcționează fără el. Cu proc_open dezactivat se oprește imediat."
+The old image is still shown after it was replaced,Imaginea veche este încă afișată după ce a fost înlocuită
+Clean the full_page cache and purge the CDN; the new twin is written by the next cron run.,Curăță cache-ul full_page și golește CDN-ul; noul gemen este scris la următoarea rulare cron.
+Known limitations,Limitări cunoscute
+"Swatches in product listings: when a visitor picks a colour swatch, the Magento swatch renderer changes only the src of the img. Inside a picture element a browser that supports WebP keeps showing the WebP source of the first image, so the listing image does not change. Workaround: add the class no-webp to the listing images (they then stay plain img elements), or have the theme script update the source element as well.","Mostre în listele de produse: când un vizitator alege o mostră de culoare, swatch-renderer-ul Magento schimbă doar src-ul lui img. În interiorul unui element picture, un browser care știe WebP continuă să afișeze sursa WebP a primei imagini, deci imaginea din listă nu se schimbă. Soluție: adaugă clasa no-webp imaginilor din listă (rămân atunci simple elemente img) sau fă ca scriptul temei să actualizeze și elementul source."
+Switching off and removing,Oprire și eliminare
+"Set Serve Images as WebP to No and clean the full_page cache: pages are served as without the module, and the twin files stay in pub/media. To remove the module, run install-cwebp --remove first, then disable the module, run setup:upgrade and only then remove the code: setup:upgrade drops the backlog table smcstylus_webp_backlog (a work queue only; the drop needs the module files to still be on disk). The twin files (*.jpg.webp, *.jpeg.webp, *.png.webp) and var/smcstylus/webp stay behind and can be deleted by hand, after cleaning the full_page cache and purging the CDN.","Setează Servește imaginile ca WebP pe Nu și curăță cache-ul full_page: paginile sunt servite ca fără modul, iar fișierele gemene rămân în pub/media. Ca să elimini modulul, rulează întâi install-cwebp --remove, apoi dezactivează modulul, rulează setup:upgrade și abia apoi șterge codul: setup:upgrade șterge tabela smcstylus_webp_backlog (doar o coadă de lucru; ștergerea cere ca fișierele modulului să fie încă pe disc). Fișierele gemene (*.jpg.webp, *.jpeg.webp, *.png.webp) și var/smcstylus/webp rămân și pot fi șterse manual, după ce cureți cache-ul full_page și golești CDN-ul."
+Server Status,Stare server
+Read only. What this server can do and what the last cron run used; nothing is started to show it.,Doar citire. Ce poate face acest server și ce a folosit ultima rulare cron; nu se pornește nimic pentru a afișa asta.
+Encoder,Encoder
+"Automatic uses a cwebp when there is one and PHP GD otherwise. ""cwebp only"" converts nothing while no cwebp is usable (the Server Status above says why). ""PHP GD only"" never starts a program. A custom cwebp is set in app/etc/env.php, not here.","Automat folosește un cwebp când există unul și PHP GD în rest. „Doar cwebp” nu convertește nimic cât timp niciun cwebp nu e utilizabil (Stare server de mai sus spune de ce). „Doar PHP GD” nu pornește niciodată un program. Un cwebp personalizat se setează în app/etc/env.php, nu aici."
+"Automatic: cwebp, then PHP GD","Automat: cwebp, apoi PHP GD"
+cwebp only,Doar cwebp
+PHP GD only,Doar PHP GD
+Automatic,Automat
+Not available: %1,Indisponibil: %1
+Yes,Da
+Available,Disponibil
+Disabled,Dezactivat
+Not known yet: the first conversion run looks for it.,Încă necunoscut: prima rulare de conversie îl caută.
+Not the converter of the last run.,Nu este convertorul ultimei rulări.
+"Installed, version %1","Instalat, versiunea %1"
+Not installed,Neinstalat
+the last download failed,ultima descărcare a eșuat
+Not set,Nesetat
+"Set, valid","Setat, valid"
+"Set, but not valid: ignored","Setat, dar nevalid: ignorat"
+Paused: %1,În pauză: %1
+No conversion run yet,Nicio rulare de conversie încă
+Cannot be read: run bin/magento setup:upgrade.,Nu poate fi citit: rulează bin/magento setup:upgrade.
+"%1 waiting, %2 converted, %3 failed","%1 în așteptare, %2 convertite, %3 eșuate"
+"%1 MB free, floor %2 MB","%1 MB liberi, prag %2 MB"
+conversion is paused,conversia este în pauză
+PHP GD with WebP support,PHP GD cu suport WebP
+Starting programs (proc_open),Pornirea de programe (proc_open)
+Encoder setting,Setarea encoderului
+Custom cwebp (app/etc/env.php),cwebp personalizat (app/etc/env.php)
+Encoder of the last cron run,Encoderul ultimei rulări cron
+Backlog,Coadă
+Free disk space,Spațiu liber pe disc
+Paused: the encoder is set to cwebp only and no cwebp is usable (%1).,În pauză: encoderul este setat pe doar cwebp și niciun cwebp nu este utilizabil (%1).
+"The Server Status block at the top of that page is read only and starts no program. It shows whether PHP GD can write WebP, whether PHP may start programs (proc_open), the cwebp of the server, the one the module downloaded and the custom one of app/etc/env.php (set or not, valid or not), the encoder the last cron run used, the backlog and the free disk space.","Blocul Stare server din partea de sus a acelei pagini este doar pentru citire și nu pornește niciun program. Arată dacă PHP GD poate scrie WebP, dacă PHP poate porni programe (proc_open), cwebp-ul serverului, cel descărcat de modul și cel personalizat din app/etc/env.php (setat sau nu, valid sau nu), encoderul folosit de ultima rulare cron, coada și spațiul liber pe disc."
+"Default scope. Automatic uses a cwebp when there is one and PHP GD otherwise. cwebp only converts nothing while no cwebp is usable, and says why in Server Status, the About page and the log. PHP GD only never starts a program.","Scope implicit. Automat folosește un cwebp când există unul și PHP GD în rest. Doar cwebp nu convertește nimic cât timp niciun cwebp nu e utilizabil și spune de ce în Stare server, pagina Despre și log. Doar PHP GD nu pornește niciodată un program."
+"The path must be absolute and the hash 64 hexadecimal characters. If either value is not valid, the custom cwebp is refused with the reason ""custom: invalid env.php value"", the downloaded one is not used in its place, and PHP GD takes over. A path without a hash that matches the binary is refused the same way.","Calea trebuie să fie absolută, iar hash-ul de 64 de caractere hexazecimale. Dacă oricare valoare nu este validă, cwebp-ul personalizat este refuzat cu motivul „custom: invalid env.php value”, cel descărcat nu este folosit în loc, iar PHP GD preia. O cale fără un hash care se potrivește cu executabilul este refuzată la fel."
+The Encoder setting narrows the list above: PHP GD only skips every cwebp and never starts a program; cwebp only never falls back to PHP GD.,Setarea Encoder restrânge lista de mai sus: Doar PHP GD sare peste orice cwebp și nu pornește niciodată un program; Doar cwebp nu revine niciodată la PHP GD.
+"Variant images: the JSON of configurable products and of the swatch media gallery gets a _webp key next to each image URL that has a twin (thumb_webp, img_webp and full_webp; large_webp, medium_webp and small_webp). Core scripts ignore these keys; a theme gallery that reads them can show WebP.","Imaginile variantelor: JSON-ul produselor configurabile și al galeriei media a swatch-urilor primește o cheie _webp lângă fiecare URL de imagine care are geamăn (thumb_webp, img_webp și full_webp; large_webp, medium_webp și small_webp). Scripturile Magento ignoră aceste chei; o galerie de temă care le citește poate afișa WebP."
+"Swatch images loaded by AJAX: the Magento swatch renderer copies only large, medium and small into the gallery items, so the _webp keys of the swatch media gallery do not reach the page gallery. The keys of the configurable JSON do (the renderer keeps those items whole).","Imaginile swatch încărcate prin AJAX: swatch-renderer-ul Magento copiază în elementele galeriei doar large, medium și small, deci cheile _webp ale galeriei media a swatch-urilor nu ajung în galeria paginii. Cheile din JSON-ul configurabilului ajung (renderer-ul păstrează acele elemente întregi)."
+"With --path, convert queues at most --limit images per run (500 by default) and says when more remain; run it again for the next batch.","Cu --path, convert pune în coadă cel mult --limit imagini la o rulare (500 implicit) și spune dacă mai rămân; rulează-l din nou pentru lotul următor."
+"WebP","WebP"

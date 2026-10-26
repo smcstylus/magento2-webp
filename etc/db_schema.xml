@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Webp – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-webp
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_webp_backlog" resource="default" engine="innodb" comment="SMCstylus WebP - Conversion backlog">
+        <column xsi:type="char" name="path_hash" length="40" nullable="false" comment="sha1 of the media path"/>
+        <column xsi:type="varchar" name="media_path" length="1024" nullable="false" comment="Path relative to pub/media"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="pending" comment="pending|done|failed|not_smaller|refused"/>
+        <column xsi:type="smallint" name="attempts" unsigned="true" nullable="false" default="0" comment="Failed attempts"/>
+        <column xsi:type="int" name="source_bytes" unsigned="true" nullable="true" comment="Source size when last handled"/>
+        <column xsi:type="int" name="source_mtime" unsigned="true" nullable="true" comment="Source mtime when last handled"/>
+        <column xsi:type="int" name="twin_bytes" unsigned="true" nullable="true" comment="Twin size"/>
+        <column xsi:type="varchar" name="encoder" length="16" nullable="true" comment="cwebp|gd|legacy"/>
+        <column xsi:type="varchar" name="last_error" length="255" nullable="true" comment="Last error"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="path_hash"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_WEBP_BACKLOG_STATUS_UPDATED_AT" indexType="btree">
+            <column name="status"/>
+            <column name="updated_at"/>
+        </index>
+    </table>
+</schema>

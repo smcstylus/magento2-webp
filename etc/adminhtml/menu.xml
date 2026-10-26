@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Webp – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-webp
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_Webp::section" title="WebP" module="SMCstylus_Webp"
+             parent="SMCstylus_MainCore::root" sortOrder="240" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_Webp::config" title="Configuration" module="SMCstylus_Webp"
+             parent="SMCstylus_Webp::section" action="adminhtml/system_config/edit/section/smc_webp"
+             sortOrder="241" resource="SMCstylus_Webp::config"/>
+        <add id="SMCstylus_Webp::help" title="Help" module="SMCstylus_Webp"
+             parent="SMCstylus_Webp::section" action="smcwebp/help/index" sortOrder="242"
+             resource="SMCstylus_Webp::help"/>
+        <add id="SMCstylus_Webp::about" title="About" module="SMCstylus_Webp"
+             parent="SMCstylus_Webp::section" action="smcwebp/about/index" sortOrder="243"
+             resource="SMCstylus_Webp::about"/>
+    </menu>
+</config>

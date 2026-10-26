@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Webp – System Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-webp
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_webp" translate="label" sortOrder="240" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>WebP</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_Webp::config</resource>
+            <group id="status" translate="label comment" sortOrder="5" showInDefault="1">
+                <label>Server Status</label>
+                <comment>Read only. What this server can do and what the last cron run used; nothing is started to show it.</comment>
+                <field id="overview" translate="label" type="label" sortOrder="10" showInDefault="1">
+                    <label>Server Status</label>
+                    <frontend_model>SMCstylus\Webp\Block\Adminhtml\System\Config\ServerStatus</frontend_model>
+                </field>
+            </group>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Serve Images as WebP</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Pages are rewritten to a picture element only for images whose WebP copy already exists; nothing is converted while a page is built.</comment>
+                </field>
+                <field id="quality" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>WebP Quality</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-40-95</validate>
+                    <comment>40 to 95. Applies to images converted from now on.</comment>
+                </field>
+            </group>
+            <group id="conversion" translate="label" sortOrder="20" showInDefault="1">
+                <label>Conversion</label>
+                <field id="encoder" translate="label comment" type="select" sortOrder="5" showInDefault="1" canRestore="1">
+                    <label>Encoder</label>
+                    <source_model>SMCstylus\Webp\Model\Config\Source\Encoder</source_model>
+                    <comment>Automatic uses a cwebp when there is one and PHP GD otherwise. "cwebp only" converts nothing while no cwebp is usable (the Server Status above says why). "PHP GD only" never starts a program. A custom cwebp is set in app/etc/env.php, not here.</comment>
+                </field>
+                <field id="budget_seconds" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Seconds per Cron Run</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-5-55</validate>
+                    <comment>5 to 55. The cron job stops starting new files once this time is used.</comment>
+                </field>
+                <field id="min_free_disk_mb" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Stop Below This Free Disk Space (MB)</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Conversion pauses, and says so in the log, when the disk has less free space than this.</comment>
+                </field>
+            </group>
+            <group id="rewrite" translate="label" sortOrder="30" showInDefault="1">
+                <label>Page Rewrite</label>
+                <field id="ajax_blocks" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>AJAX Blocks to Rewrite</label>
+                    <comment>Layout block names, comma separated, whose HTML is loaded by AJAX and rewritten too.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

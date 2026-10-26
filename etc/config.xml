@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Webp – Default Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-webp
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_webp>
+            <general>
+                <enabled>0</enabled>
+                <quality>80</quality>
+            </general>
+            <conversion>
+                <budget_seconds>20</budget_seconds>
+                <min_free_disk_mb>4096</min_free_disk_mb>
+                <encoder>auto</encoder>
+            </conversion>
+            <rewrite>
+                <ajax_blocks>category.products,search.result</ajax_blocks>
+            </rewrite>
+        </smc_webp>
+    </default>
+</config>

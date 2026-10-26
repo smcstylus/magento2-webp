@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Webp – gives the product gallery block the Picture view model.
+ *
+ * A theme template reads $block->getData('smc_webp') and null-checks it.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-webp
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.media.image">
+            <arguments>
+                <argument name="smc_webp" xsi:type="object">SMCstylus\Webp\ViewModel\Picture</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Webp – Global DI: the status, cwebp installer, convert and adopt commands.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-webp
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="SMCstylus\Webp\Console\Command\Status">
+        <arguments>
+            <argument name="status" xsi:type="object">SMCstylus\Webp\Model\Status\Proxy</argument>
+            <argument name="chain" xsi:type="object">SMCstylus\Webp\Model\Chain\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\Webp\Console\Command\InstallCwebp">
+        <arguments>
+            <argument name="chain" xsi:type="object">SMCstylus\Webp\Model\Chain\Proxy</argument>
+            <argument name="binaries" xsi:type="object">SMCstylus\MainCore\Model\Process\ManagedBinary\Proxy</argument>
+            <argument name="converter" xsi:type="object">SMCstylus\MainCore\Model\Image\WebpConverter\Proxy</argument>
+            <argument name="flags" xsi:type="object">Magento\Framework\FlagManager\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\Webp\Console\Command\Convert">
+        <arguments>
+            <argument name="drain" xsi:type="object">SMCstylus\Webp\Model\Drain\Proxy</argument>
+            <argument name="backlog" xsi:type="object">SMCstylus\Webp\Model\Backlog\Proxy</argument>
+            <argument name="guard" xsi:type="object">SMCstylus\MainCore\Model\Image\MediaPathGuard\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\Webp\Console\Command\Adopt">
+        <arguments>
+            <argument name="adopt" xsi:type="object">SMCstylus\Webp\Model\Adopt\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="smcstylus_webp_status" xsi:type="object">SMCstylus\Webp\Console\Command\Status</item>
+                <item name="smcstylus_webp_install_cwebp" xsi:type="object">SMCstylus\Webp\Console\Command\InstallCwebp</item>
+                <item name="smcstylus_webp_convert" xsi:type="object">SMCstylus\Webp\Console\Command\Convert</item>
+                <item name="smcstylus_webp_adopt" xsi:type="object">SMCstylus\Webp\Console\Command\Adopt</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,22 @@
+{
+    "smcstylus_webp_backlog": {
+        "column": {
+            "path_hash": true,
+            "media_path": true,
+            "status": true,
+            "attempts": true,
+            "source_bytes": true,
+            "source_mtime": true,
+            "twin_bytes": true,
+            "encoder": true,
+            "last_error": true,
+            "updated_at": true
+        },
+        "index": {
+            "SMCSTYLUS_WEBP_BACKLOG_STATUS_UPDATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

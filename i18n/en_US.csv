@@ -1,0 +1,223 @@
+SMCstylus WebP - About,SMCstylus WebP - About
+SMCstylus WebP - Help,SMCstylus WebP - Help
+What it does,What it does
+Overview,Overview
+SMCstylus WebP,SMCstylus WebP
+General,General
+Serve Images as WebP,Serve Images as WebP
+Pages are rewritten to a picture element only for images whose WebP copy already exists; nothing is converted while a page is built.,Pages are rewritten to a picture element only for images whose WebP copy already exists; nothing is converted while a page is built.
+WebP Quality,WebP Quality
+40 to 95. Applies to images converted from now on.,40 to 95. Applies to images converted from now on.
+Conversion,Conversion
+Seconds per Cron Run,Seconds per Cron Run
+5 to 55. The cron job stops starting new files once this time is used.,5 to 55. The cron job stops starting new files once this time is used.
+Stop Below This Free Disk Space (MB),Stop Below This Free Disk Space (MB)
+"Conversion pauses, and says so in the log, when the disk has less free space than this.","Conversion pauses, and says so in the log, when the disk has less free space than this."
+Page Rewrite,Page Rewrite
+AJAX Blocks to Rewrite,AJAX Blocks to Rewrite
+"Layout block names, comma separated, whose HTML is loaded by AJAX and rewritten too.","Layout block names, comma separated, whose HTML is loaded by AJAX and rewritten too."
+WebP,WebP
+Configuration,Configuration
+Help,Help
+About,About
+About Page,About Page
+On this store,On this store
+WebP through a picture element,WebP through a picture element
+"Every jpg and png image under pub/media on a page gets a WebP source; the original img stays as it was, so older browsers and crawlers see the same page.","Every jpg and png image under pub/media on a page gets a WebP source; the original img stays as it was, so older browsers and crawlers see the same page."
+Nothing is converted while a page is built,Nothing is converted while a page is built
+"A background job writes the WebP copy next to the image. A page uses it only once it exists, so pages are never slowed down.","A background job writes the WebP copy next to the image. A page uses it only once it exists, so pages are never slowed down."
+Per store view,Per store view
+One switch for each store view; off leaves the page as it would be without the module.,One switch for each store view; off leaves the page as it would be without the module.
+Three converters,Three converters
+"The cwebp on the server, a cwebp the module downloads and checks, or PHP GD, in that order.","The cwebp on the server, a cwebp the module downloads and checks, or PHP GD, in that order."
+Adopts existing WebP files,Adopts existing WebP files
+"The WebP files an older module left next to the images are linked as they are, without encoding them again.","The WebP files an older module left next to the images are linked as they are, without encoding them again."
+Safe by construction,Safe by construction
+"Only jpg and png files outside the private media folders, with limits on size, time and disk; the original file is never changed.","Only jpg and png files outside the private media folders, with limits on size, time and disk; the original file is never changed."
+Per-image opt-out,Per-image opt-out
+An img with the class no-webp or the attribute data-no-webp is left alone.,An img with the class no-webp or the attribute data-no-webp is left alone.
+Pick the converter,Pick the converter
+Nothing to do when the server has cwebp. Otherwise run bin/magento smcstylus:webp:install-cwebp to download a checked copy; PHP GD is used when neither is available.,Nothing to do when the server has cwebp. Otherwise run bin/magento smcstylus:webp:install-cwebp to download a checked copy; PHP GD is used when neither is available.
+Adopt existing WebP files,Adopt existing WebP files
+"If an older WebP module left x.webp files next to the images, run bin/magento smcstylus:webp:adopt --dry-run, then without --dry-run. No file is copied.","If an older WebP module left x.webp files next to the images, run bin/magento smcstylus:webp:adopt --dry-run, then without --dry-run. No file is copied."
+Convert the important folders,Convert the important folders
+Run bin/magento smcstylus:webp:convert --path=wysiwyg --path=logo. Other images are queued as pages show them and converted by cron.,Run bin/magento smcstylus:webp:convert --path=wysiwyg --path=logo. Other images are queued as pages show them and converted by cron.
+Turn it on per store view,Turn it on per store view
+"Set Serve Images as WebP to Yes on one store view, clean the page cache and look at the page source.","Set Serve Images as WebP to Yes on one store view, clean the page cache and look at the page source."
+Open the configuration,Open the configuration
+Watch the first days,Watch the first days
+"This page shows the backlog and the last run; bin/magento smcstylus:webp:status shows more, and the log is var/log/smcstylus_webp.log.","This page shows the backlog and the last run; bin/magento smcstylus:webp:status shows more, and the log is var/log/smcstylus_webp.log."
+WebP is off on every store view,WebP is off on every store view
+Pages are served exactly as they would be without the module. Turn it on per store view in the configuration.,Pages are served exactly as they would be without the module. Turn it on per store view in the configuration.
+WebP is on for %1 of %2 store views,WebP is on for %1 of %2 store views
+PHP GD can write WebP,PHP GD can write WebP
+PHP GD cannot write WebP,PHP GD cannot write WebP
+Nothing can convert images here: enable GD with WebP support or proc_open.,Nothing can convert images here: enable GD with WebP support or proc_open.
+"Programs can be started, so cwebp can be used.","Programs can be started, so cwebp can be used."
+"Starting programs is disabled in PHP, so only GD is used.","Starting programs is disabled in PHP, so only GD is used."
+The conversion backlog cannot be read,The conversion backlog cannot be read
+Run bin/magento setup:upgrade to create its table.,Run bin/magento setup:upgrade to create its table.
+"%1 waiting, %2 converted","%1 waiting, %2 converted"
+"%1 failed, %2 left as they are because the WebP was not smaller, %3 refused. %4 saved so far.","%1 failed, %2 left as they are because the WebP was not smaller, %3 refused. %4 saved so far."
+Converter: not chosen yet,Converter: not chosen yet
+The first conversion run of the cron job chooses it.,The first conversion run of the cron job chooses it.
+cwebp of the server,cwebp of the server
+cwebp downloaded by the module,cwebp downloaded by the module
+your own cwebp,your own cwebp
+PHP GD,PHP GD
+Converter in use: %1,Converter in use: %1
+"Slower than cwebp, but needs nothing installed.","Slower than cwebp, but needs nothing installed."
+No reason was recorded.,No reason was recorded.
+The last cwebp download failed,The last cwebp download failed
+The copy installed before is still in place.,The copy installed before is still in place.
+A downloaded cwebp is in place,A downloaded cwebp is in place
+No downloaded cwebp,No downloaded cwebp
+Optional: bin/magento smcstylus:webp:install-cwebp downloads a checked copy.,Optional: bin/magento smcstylus:webp:install-cwebp downloads a checked copy.
+The conversion job has not run yet,The conversion job has not run yet
+Cron converts the waiting images every minute; check that the Magento cron runs.,Cron converts the waiting images every minute; check that the Magento cron runs.
+nothing left to do,nothing left to do
+the time limit,the time limit
+the file limit,the file limit
+low disk space,low disk space
+another run,another run
+"%1 converted, %2 failed, stopped by %3 after %4 s.","%1 converted, %2 failed, stopped by %3 after %4 s."
+That was more than 30 minutes ago while images wait: is the cron running?,That was more than 30 minutes ago while images wait: is the cron running?
+Last conversion run: %1,Last conversion run: %1
+Conversion paused: low disk space,Conversion paused: low disk space
+%1 MB free under pub/media; conversion resumes above %2 MB.,%1 MB free under pub/media; conversion resumes above %2 MB.
+Free disk space is unknown,Free disk space is unknown
+%1 MB free on the media disk,%1 MB free on the media disk
+Conversion pauses below %1 MB.,Conversion pauses below %1 MB.
+"The module serves the images of pub/media as WebP, which is usually smaller than the JPEG or PNG it comes from. It does so without ever converting an image while a page is built: a background job writes a WebP copy next to each image, and a page is rewritten to use that copy only when it exists.","The module serves the images of pub/media as WebP, which is usually smaller than the JPEG or PNG it comes from. It does so without ever converting an image while a page is built: a background job writes a WebP copy next to each image, and a page is rewritten to use that copy only when it exists."
+"The copy is called the twin of the image. It has the name of the image plus .webp, in the same folder: a/b/photo.jpg has the twin a/b/photo.jpg.webp, and logo.png has logo.png.webp. A jpg and a png with the same base name never share a twin.","The copy is called the twin of the image. It has the name of the image plus .webp, in the same folder: a/b/photo.jpg has the twin a/b/photo.jpg.webp, and logo.png has logo.png.webp. A jpg and a png with the same base name never share a twin."
+"On the page each image becomes a picture element with a WebP source, and the original img tag inside it stays exactly as it was. Browsers that read WebP take the source; older browsers, crawlers and feeds keep using the img.","On the page each image becomes a picture element with a WebP source, and the original img tag inside it stays exactly as it was. Browsers that read WebP take the source; older browsers, crawlers and feeds keep using the img."
+How it works,How it works
+"A store view page is built. The module looks at every img in the body whose src points into pub/media and ends in .jpg, .jpeg or .png. It only checks whether the twin file exists and is fresh.","A store view page is built. The module looks at every img in the body whose src points into pub/media and ends in .jpg, .jpeg or .png. It only checks whether the twin file exists and is fresh."
+"Where the twin exists, the img is wrapped in a picture element. Where it does not, the img is left alone and the image is put in the backlog (at most 50 images per page, in one database statement).","Where the twin exists, the img is wrapped in a picture element. Where it does not, the img is left alone and the image is put in the backlog (at most 50 images per page, in one database statement)."
+"Cron runs the conversion job every minute. It takes the waiting images, converts them one by one within the time limit of the settings, and records the result.","Cron runs the conversion job every minute. It takes the waiting images, converts them one by one within the time limit of the settings, and records the result."
+"The next time the page is built, the twin is there and the picture element appears. Because Magento stores the page in the full page cache after the rewrite, a cached page costs nothing extra.","The next time the page is built, the twin is there and the picture element appears. Because Magento stores the page in the full page cache after the rewrite, a cached page costs nothing extra."
+"A twin is fresh when it exists, is not empty and is not older than its image. When an image is replaced, its old twin is ignored, the image goes back to the backlog and cron writes a new twin.","A twin is fresh when it exists, is not empty and is not older than its image. When an image is replaced, its old twin is ignored, the image goes back to the backlog and cron writes a new twin."
+A new image therefore shows as a plain img once: until cron has converted it and the page is built again. Clean the page cache to see it sooner.,A new image therefore shows as a plain img once: until cron has converted it and the page is built again. Clean the page cache to see it sooner.
+Getting started,Getting started
+Make sure the Magento cron runs. Check the About page after a few minutes: it shows the last conversion run.,Make sure the Magento cron runs. Check the About page after a few minutes: it shows the last conversion run.
+"Optional: bin/magento smcstylus:webp:status shows which converter would be used. If it says gd and the server has no cwebp, bin/magento smcstylus:webp:install-cwebp downloads a checked copy.","Optional: bin/magento smcstylus:webp:status shows which converter would be used. If it says gd and the server has no cwebp, bin/magento smcstylus:webp:install-cwebp downloads a checked copy."
+"If an older WebP module left x.webp files next to the images, adopt them: bin/magento smcstylus:webp:adopt --dry-run, then without --dry-run.","If an older WebP module left x.webp files next to the images, adopt them: bin/magento smcstylus:webp:adopt --dry-run, then without --dry-run."
+"Queue the folders that matter now, for example bin/magento smcstylus:webp:convert --path=wysiwyg --path=logo. Everything else is queued by the pages that show it.","Queue the folders that matter now, for example bin/magento smcstylus:webp:convert --path=wysiwyg --path=logo. Everything else is queued by the pages that show it."
+"Set Serve Images as WebP to Yes on one store view (configuration scope: store view), save, and clean the config and full_page caches. Check the page source for picture elements.","Set Serve Images as WebP to Yes on one store view (configuration scope: store view), save, and clean the config and full_page caches. Check the page source for picture elements."
+"Repeat for the other store views. To go back, set it to No and clean the full_page cache; the pages are then identical to those without the module.","Repeat for the other store views. To go back, set it to No and clean the full_page cache; the pages are then identical to those without the module."
+"The web server must send .webp files as image/webp. Most setups already do; if not, add the type for .webp to the media folder rules.","The web server must send .webp files as image/webp. Most setups already do; if not, add the type for .webp to the media folder rules."
+Settings,Settings
+Stores > Configuration > SMCstylus > SMCstylus WebP.,Stores > Configuration > SMCstylus > SMCstylus WebP.
+Setting,Setting
+Default,Default
+No,No
+"Store view scope. Turns the page rewrite on or off, and the recording of images that still lack a twin. Off leaves the page as it would be without the module.","Store view scope. Turns the page rewrite on or off, and the recording of images that still lack a twin. Off leaves the page as it would be without the module."
+40 to 95. Used for images converted from now on; existing twins are not encoded again.,40 to 95. Used for images converted from now on; existing twins are not encoded again.
+5 to 55. The time one cron run may spend; it stops starting new files after that. At most 300 files are converted per run.,5 to 55. The time one cron run may spend; it stops starting new files after that. At most 300 files are converted per run.
+"Conversion pauses, with one line in the log, when the disk of pub/media has less free space than this, and resumes by itself.","Conversion pauses, with one line in the log, when the disk of pub/media has less free space than this, and resumes by itself."
+"Layout block names, comma separated, whose HTML is loaded by AJAX (layered navigation, search) and rewritten too. Empty turns it off.","Layout block names, comma separated, whose HTML is loaded by AJAX (layered navigation, search) and rewritten too. Empty turns it off."
+Converters,Converters
+"The first one that works is used, in this order:","The first one that works is used, in this order:"
+"A cwebp installed on the server (/usr/bin, /usr/local/bin or the PATH).","A cwebp installed on the server (/usr/bin, /usr/local/bin or the PATH)."
+"A cwebp the module downloaded with install-cwebp (libwebp 1.6.0, then 1.5.0, from the official download site, checked against a pinned SHA-256), or, when a custom cwebp is set in app/etc/env.php, that binary instead; it needs its SHA-256.","A cwebp the module downloaded with install-cwebp (libwebp 1.6.0, then 1.5.0, from the official download site, checked against a pinned SHA-256), or, when a custom cwebp is set in app/etc/env.php, that binary instead; it needs its SHA-256."
+"PHP GD with WebP support. Slower than cwebp, and it needs no program installed.","PHP GD with WebP support. Slower than cwebp, and it needs no program installed."
+"A binary that does not answer -version is skipped. If PHP cannot start programs (proc_open is disabled), only GD is used, and install-cwebp stops before downloading anything. A downloaded or custom binary runs only when its SHA-256 matches; the cwebp of the server (/usr/bin, /usr/local/bin, PATH) is used as installed, after the -version check. The module never uses a binary from vendor or pub.","A binary that does not answer -version is skipped. If PHP cannot start programs (proc_open is disabled), only GD is used, and install-cwebp stops before downloading anything. A downloaded or custom binary runs only when its SHA-256 matches; the cwebp of the server (/usr/bin, /usr/local/bin, PATH) is used as installed, after the -version check. The module never uses a binary from vendor or pub."
+"A custom cwebp is set only in app/etc/env.php, by someone with shell access, and on purpose not in the admin: whoever can open the admin configuration must not be able to make the server run a program. Add this, with the SHA-256 of the binary (sha256sum /home/<user>/bin/cwebp):","A custom cwebp is set only in app/etc/env.php, by someone with shell access, and on purpose not in the admin: whoever can open the admin configuration must not be able to make the server run a program. Add this, with the SHA-256 of the binary (sha256sum /home/<user>/bin/cwebp):"
+"The About page shows the converter the last conversion run used, and the result of the last download separately: a failed download does not hide a copy that still works.","The About page shows the converter the last conversion run used, and the result of the last download separately: a failed download does not hide a copy that still works."
+Commands,Commands
+Command,Command
+"Shows the converter in use, the downloaded cwebp, GD, the store views, the backlog, the last run, the disk and, for each folder of the product image cache, how many images and twins there are. Changes nothing.","Shows the converter in use, the downloaded cwebp, GD, the store views, the backlog, the last run, the disk and, for each folder of the product image cache, how many images and twins there are. Changes nothing."
+"Downloads, checks and tests the pinned cwebp into var/smcstylus/webp/bin. --remove deletes it. Only from the command line, never from a web request.","Downloads, checks and tests the pinned cwebp into var/smcstylus/webp/bin. --remove deletes it. Only from the command line, never from a web request."
+Adopts the WebP files an older module left next to the images. See the next section.,Adopts the WebP files an older module left next to the images. See the next section.
+"Without --path it converts the backlog now (120 seconds and 500 files by default). With --path it first queues the images of those folders under pub/media that have no twin; a folder that does not exist is skipped with a warning. --retry-failed puts failed, not-smaller and refused images back in the queue. It takes the same lock as cron, so two runs never overlap.","Without --path it converts the backlog now (120 seconds and 500 files by default). With --path it first queues the images of those folders under pub/media that have no twin; a folder that does not exist is skipped with a warning. --retry-failed puts failed, not-smaller and refused images back in the queue. It takes the same lock as cron, so two runs never overlap."
+adopt and convert accept --dry-run and report what they would do. Exit code 0 means success.,adopt and convert accept --dry-run and report what they would do. Exit code 0 means success.
+Adopting WebP files of an older module,Adopting WebP files of an older module
+"Some modules write photo.webp next to photo.jpg. adopt reuses those files without encoding them again, in two phases.","Some modules write photo.webp next to photo.jpg. adopt reuses those files without encoding them again, in two phases."
+Phase 1: link,Phase 1: link
+"smcstylus:webp:adopt makes a hard link photo.jpg.webp to each photo.webp (no data is copied; it takes seconds) and records it in the backlog as done. It adopts only files that are valid WebP, not empty, not older than the image, smaller than the image, with the same width and height, and that have a single jpg or png parent. Files that do not qualify are reported and never changed. By default it looks in catalog/product/cache, wysiwyg, logo, smcstylus and amasty; --path chooses other folders.","smcstylus:webp:adopt makes a hard link photo.jpg.webp to each photo.webp (no data is copied; it takes seconds) and records it in the backlog as done. It adopts only files that are valid WebP, not empty, not older than the image, smaller than the image, with the same width and height, and that have a single jpg or png parent. Files that do not qualify are reported and never changed. By default it looks in catalog/product/cache, wysiwyg, logo, smcstylus and amasty; --path chooses other folders."
+Phase 2: drop the old names (optional),Phase 2: drop the old names (optional)
+"smcstylus:webp:adopt --drop-legacy removes the old photo.webp names, but only under catalog/product/cache, where Magento generates the files and no content links to them. Elsewhere it reports kept-outside-cache and removes nothing. Files that are invalid, ambiguous or not adopted are never deleted. The hard links cost no disk space, so this phase can be skipped.","smcstylus:webp:adopt --drop-legacy removes the old photo.webp names, but only under catalog/product/cache, where Magento generates the files and no content links to them. Elsewhere it reports kept-outside-cache and removes nothing. Files that are invalid, ambiguous or not adopted are never deleted. The hard links cost no disk space, so this phase can be skipped."
+"Run phase 2 only after the older WebP module is disabled on every store view. Then clean the full_page cache and purge the CDN, because pages and external links may still point to the old names.","Run phase 2 only after the older WebP module is disabled on every store view. Then clean the full_page cache and purge the CDN, because pages and external links may still point to the old names."
+Leaving an image out,Leaving an image out
+"An img with the class no-webp (any case, among other classes) or with the attribute data-no-webp is never wrapped, never put in the backlog and never converted.","An img with the class no-webp (any case, among other classes) or with the attribute data-no-webp is never wrapped, never put in the backlog and never converted."
+What is rewritten and what is not,What is rewritten and what is not
+"Rewritten: img tags in the body of storefront pages, and the HTML of the AJAX blocks named in the settings, whose src is a jpg, jpeg or png of this store pub/media.","Rewritten: img tags in the body of storefront pages, and the HTML of the AJAX blocks named in the settings, whose src is a jpg, jpeg or png of this store pub/media."
+"Left alone, always:","Left alone, always:"
+"The head, scripts, styles, comments, and img tags already inside a picture element.","The head, scripts, styles, comments, and img tags already inside a picture element."
+"og:image and structured data, e-mails, the admin, REST and GraphQL responses, and the media resizer get.php.","og:image and structured data, e-mails, the admin, REST and GraphQL responses, and the media resizer get.php."
+"An img with srcset or sizes, with a src that has a query string, that points to another host, or is an svg, gif or webp.","An img with srcset or sizes, with a src that has a query string, that points to another host, or is an svg, gif or webp."
+"Pages whose body is over 2 MB, and img tags over 4096 bytes.","Pages whose body is over 2 MB, and img tags over 4096 bytes."
+"Images in the private media folders: customer, customer_address, downloadable, custom_options, import, tmp and captcha.","Images in the private media folders: customer, customer_address, downloadable, custom_options, import, tmp and captcha."
+"If anything goes wrong while rewriting, the original HTML is sent and one warning is logged.","If anything goes wrong while rewriting, the original HTML is sent and one warning is logged."
+For theme developers,For theme developers
+"Markup that is not part of a page body, or that a template builds itself, can use the Picture view model of this module (ViewModel/Picture.php). Its methods are isEnabled(), twinUrl($url), which returns the URL of the fresh twin or null, and picture($imgTag), which returns the img wrapped in a picture element or unchanged. Images already in a picture element are never wrapped twice.","Markup that is not part of a page body, or that a template builds itself, can use the Picture view model of this module (ViewModel/Picture.php). Its methods are isEnabled(), twinUrl($url), which returns the URL of the fresh twin or null, and picture($imgTag), which returns the img wrapped in a picture element or unchanged. Images already in a picture element are never wrapped twice."
+"The module adds the smc_webp argument (this view model) to the product.info.media.image block of the product page, so a theme template reads $block->getData('smc_webp') and must null-check it: without the module, or with it disabled, the value is null and the template prints the plain img.","The module adds the smc_webp argument (this view model) to the product.info.media.image block of the product page, so a theme template reads $block->getData('smc_webp') and must null-check it: without the module, or with it disabled, the value is null and the template prints the plain img."
+"The module adds no JavaScript, no inline script or style and no storefront route, and leaves loading and fetchpriority to the theme.","The module adds no JavaScript, no inline script or style and no storefront route, and leaves loading and fetchpriority to the theme."
+Safety limits,Safety limits
+"Paths from URLs are checked against the media folder and the private folders before anything is read, and again before anything is written.","Paths from URLs are checked against the media folder and the private folders before anything is read, and again before anything is written."
+"A twin is written to a temporary file in the same folder, checked (not empty, a real WebP, smaller than 95% of the image) and renamed into place. An existing twin is never deleted first, and the original image is never changed.","A twin is written to a temporary file in the same folder, checked (not empty, a real WebP, smaller than 95% of the image) and renamed into place. An existing twin is never deleted first, and the original image is never changed."
+A WebP that would not be smaller than the image is not kept; the image is remembered as left as it is until it changes.,A WebP that would not be smaller than the image is not kept; the image is remembered as left as it is until it changes.
+Images larger than 6000 pixels on a side or 36 megapixels are refused.,Images larger than 6000 pixels on a side or 36 megapixels are refused.
+"One conversion run at a time, a time budget, nice priority, a free disk floor, and a failed image is retried three times, an hour apart.","One conversion run at a time, a time budget, nice priority, a free disk floor, and a failed image is retried three times, an hour apart."
+Temporary files older than an hour left by a killed process are removed by the next run.,Temporary files older than an hour left by a killed process are removed by the next run.
+Troubleshooting,Troubleshooting
+What you see,What you see
+Why and what to do,Why and what to do
+No picture element in the page source,No picture element in the page source
+"Check that Serve Images as WebP is Yes for that store view and the full_page cache was cleaned. Then check that the image has a twin (bin/magento smcstylus:webp:status), that it is a jpg or png under pub/media, and that its img has no srcset, sizes or no-webp.","Check that Serve Images as WebP is Yes for that store view and the full_page cache was cleaned. Then check that the image has a twin (bin/magento smcstylus:webp:status), that it is a jpg or png under pub/media, and that its img has no srcset, sizes or no-webp."
+Images stay waiting,Images stay waiting
+"The About page shows the last run. If there is none or it is old, the Magento cron is not running. If it says low disk space, free up space or lower the floor in the settings.","The About page shows the last run. If there is none or it is old, the Magento cron is not running. If it says low disk space, free up space or lower the floor in the settings."
+Failed images,Failed images
+The reason is in var/log/smcstylus_webp.log. After fixing it run bin/magento smcstylus:webp:convert --retry-failed.,The reason is in var/log/smcstylus_webp.log. After fixing it run bin/magento smcstylus:webp:convert --retry-failed.
+An image stays a plain img although it was converted,An image stays a plain img although it was converted
+"Its WebP would not have been smaller, so it is left as it is until the image changes, or until you lower the quality and run bin/magento smcstylus:webp:convert --retry-failed.","Its WebP would not have been smaller, so it is left as it is until the image changes, or until you lower the quality and run bin/magento smcstylus:webp:convert --retry-failed."
+install-cwebp fails,install-cwebp fails
+"The download is for 64-bit Linux and is tested after it is downloaded. If it cannot run on this server, set your own cwebp in app/etc/env.php with its SHA-256 (see Converters), or leave it: GD works without it. With proc_open disabled it stops at once.","The download is for 64-bit Linux and is tested after it is downloaded. If it cannot run on this server, set your own cwebp in app/etc/env.php with its SHA-256 (see Converters), or leave it: GD works without it. With proc_open disabled it stops at once."
+The old image is still shown after it was replaced,The old image is still shown after it was replaced
+Clean the full_page cache and purge the CDN; the new twin is written by the next cron run.,Clean the full_page cache and purge the CDN; the new twin is written by the next cron run.
+Known limitations,Known limitations
+"Swatches in product listings: when a visitor picks a colour swatch, the Magento swatch renderer changes only the src of the img. Inside a picture element a browser that supports WebP keeps showing the WebP source of the first image, so the listing image does not change. Workaround: add the class no-webp to the listing images (they then stay plain img elements), or have the theme script update the source element as well.","Swatches in product listings: when a visitor picks a colour swatch, the Magento swatch renderer changes only the src of the img. Inside a picture element a browser that supports WebP keeps showing the WebP source of the first image, so the listing image does not change. Workaround: add the class no-webp to the listing images (they then stay plain img elements), or have the theme script update the source element as well."
+Switching off and removing,Switching off and removing
+"Set Serve Images as WebP to No and clean the full_page cache: pages are served as without the module, and the twin files stay in pub/media. To remove the module, run install-cwebp --remove first, then disable the module, run setup:upgrade and only then remove the code: setup:upgrade drops the backlog table smcstylus_webp_backlog (a work queue only; the drop needs the module files to still be on disk). The twin files (*.jpg.webp, *.jpeg.webp, *.png.webp) and var/smcstylus/webp stay behind and can be deleted by hand, after cleaning the full_page cache and purging the CDN.","Set Serve Images as WebP to No and clean the full_page cache: pages are served as without the module, and the twin files stay in pub/media. To remove the module, run install-cwebp --remove first, then disable the module, run setup:upgrade and only then remove the code: setup:upgrade drops the backlog table smcstylus_webp_backlog (a work queue only; the drop needs the module files to still be on disk). The twin files (*.jpg.webp, *.jpeg.webp, *.png.webp) and var/smcstylus/webp stay behind and can be deleted by hand, after cleaning the full_page cache and purging the CDN."
+Server Status,Server Status
+Read only. What this server can do and what the last cron run used; nothing is started to show it.,Read only. What this server can do and what the last cron run used; nothing is started to show it.
+Encoder,Encoder
+"Automatic uses a cwebp when there is one and PHP GD otherwise. ""cwebp only"" converts nothing while no cwebp is usable (the Server Status above says why). ""PHP GD only"" never starts a program. A custom cwebp is set in app/etc/env.php, not here.","Automatic uses a cwebp when there is one and PHP GD otherwise. ""cwebp only"" converts nothing while no cwebp is usable (the Server Status above says why). ""PHP GD only"" never starts a program. A custom cwebp is set in app/etc/env.php, not here."
+"Automatic: cwebp, then PHP GD","Automatic: cwebp, then PHP GD"
+cwebp only,cwebp only
+PHP GD only,PHP GD only
+Automatic,Automatic
+Not available: %1,Not available: %1
+Yes,Yes
+Available,Available
+Disabled,Disabled
+Not known yet: the first conversion run looks for it.,Not known yet: the first conversion run looks for it.
+Not the converter of the last run.,Not the converter of the last run.
+"Installed, version %1","Installed, version %1"
+Not installed,Not installed
+the last download failed,the last download failed
+Not set,Not set
+"Set, valid","Set, valid"
+"Set, but not valid: ignored","Set, but not valid: ignored"
+Paused: %1,Paused: %1
+No conversion run yet,No conversion run yet
+Cannot be read: run bin/magento setup:upgrade.,Cannot be read: run bin/magento setup:upgrade.
+"%1 waiting, %2 converted, %3 failed","%1 waiting, %2 converted, %3 failed"
+"%1 MB free, floor %2 MB","%1 MB free, floor %2 MB"
+conversion is paused,conversion is paused
+PHP GD with WebP support,PHP GD with WebP support
+Starting programs (proc_open),Starting programs (proc_open)
+Encoder setting,Encoder setting
+Custom cwebp (app/etc/env.php),Custom cwebp (app/etc/env.php)
+Encoder of the last cron run,Encoder of the last cron run
+Backlog,Backlog
+Free disk space,Free disk space
+Paused: the encoder is set to cwebp only and no cwebp is usable (%1).,Paused: the encoder is set to cwebp only and no cwebp is usable (%1).
+"The Server Status block at the top of that page is read only and starts no program. It shows whether PHP GD can write WebP, whether PHP may start programs (proc_open), the cwebp of the server, the one the module downloaded and the custom one of app/etc/env.php (set or not, valid or not), the encoder the last cron run used, the backlog and the free disk space.","The Server Status block at the top of that page is read only and starts no program. It shows whether PHP GD can write WebP, whether PHP may start programs (proc_open), the cwebp of the server, the one the module downloaded and the custom one of app/etc/env.php (set or not, valid or not), the encoder the last cron run used, the backlog and the free disk space."
+"Default scope. Automatic uses a cwebp when there is one and PHP GD otherwise. cwebp only converts nothing while no cwebp is usable, and says why in Server Status, the About page and the log. PHP GD only never starts a program.","Default scope. Automatic uses a cwebp when there is one and PHP GD otherwise. cwebp only converts nothing while no cwebp is usable, and says why in Server Status, the About page and the log. PHP GD only never starts a program."
+"The path must be absolute and the hash 64 hexadecimal characters. If either value is not valid, the custom cwebp is refused with the reason ""custom: invalid env.php value"", the downloaded one is not used in its place, and PHP GD takes over. A path without a hash that matches the binary is refused the same way.","The path must be absolute and the hash 64 hexadecimal characters. If either value is not valid, the custom cwebp is refused with the reason ""custom: invalid env.php value"", the downloaded one is not used in its place, and PHP GD takes over. A path without a hash that matches the binary is refused the same way."
+The Encoder setting narrows the list above: PHP GD only skips every cwebp and never starts a program; cwebp only never falls back to PHP GD.,The Encoder setting narrows the list above: PHP GD only skips every cwebp and never starts a program; cwebp only never falls back to PHP GD.
+"Variant images: the JSON of configurable products and of the swatch media gallery gets a _webp key next to each image URL that has a twin (thumb_webp, img_webp and full_webp; large_webp, medium_webp and small_webp). Core scripts ignore these keys; a theme gallery that reads them can show WebP.","Variant images: the JSON of configurable products and of the swatch media gallery gets a _webp key next to each image URL that has a twin (thumb_webp, img_webp and full_webp; large_webp, medium_webp and small_webp). Core scripts ignore these keys; a theme gallery that reads them can show WebP."
+"Swatch images loaded by AJAX: the Magento swatch renderer copies only large, medium and small into the gallery items, so the _webp keys of the swatch media gallery do not reach the page gallery. The keys of the configurable JSON do (the renderer keeps those items whole).","Swatch images loaded by AJAX: the Magento swatch renderer copies only large, medium and small into the gallery items, so the _webp keys of the swatch media gallery do not reach the page gallery. The keys of the configurable JSON do (the renderer keeps those items whole)."
+"With --path, convert queues at most --limit images per run (500 by default) and says when more remain; run it again for the next batch.","With --path, convert queues at most --limit images per run (500 by default) and says when more remain; run it again for the next batch."
+"WebP","WebP"

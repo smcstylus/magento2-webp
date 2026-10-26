@@ -1,0 +1,76 @@
+{
+    "name": "smcstylus/module-webp",
+    "description": "SMCstylus WebP (Magento 2) – serves the images of pub/media as WebP through a picture element, with a WebP copy made next to each image by a background job; pages are never slowed down by a conversion.",
+    "type": "magento2-module",
+    "version": "1.0.5",
+    "license": "MIT",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "*",
+        "smcstylus/module-main-core": ">=1.10.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\Webp\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://smcstylus.com",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/smcstylus/magento2-webp/issues",
+        "source": "https://github.com/smcstylus/magento2-webp"
+    },
+    "homepage": "https://github.com/smcstylus/magento2-webp",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/Webp"
+            ]
+        ],
+        "smcstylus": {
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-webp",
+                "docs": "https://github.com/smcstylus/magento2-webp#readme",
+                "changelog": "https://github.com/smcstylus/magento2-webp/blob/main/CHANGELOG.md"
+            },
+            "release_date": "2026-10-26",
+            "magento": {
+                "min": "2.4.6",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.5"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.10.0"
+            ],
+            "keywords": [
+                "magento2",
+                "webp",
+                "images",
+                "picture",
+                "performance",
+                "smcstylus"
+            ],
+            "icon_class": "ri-image-line"
+        }
+    }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Webp – Storefront DI: page pass before the built-in full page cache (sortOrder 0) stores the page, and the variant image JSON.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-webp
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\View\Result\Page">
+        <plugin name="smcstylus_webp_page_rewrite" type="SMCstylus\Webp\Plugin\PageRewrite" sortOrder="-100"/>
+    </type>
+    <type name="Magento\ConfigurableProduct\Block\Product\View\Type\Configurable">
+        <plugin name="smcstylus_webp_variant_images" type="SMCstylus\Webp\Plugin\VariantImages"/>
+    </type>
+    <type name="Magento\Swatches\Helper\Data">
+        <plugin name="smcstylus_webp_swatch_images" type="SMCstylus\Webp\Plugin\VariantImages"/>
+    </type>
+</config>
