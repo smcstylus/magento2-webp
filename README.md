@@ -255,11 +255,12 @@ find pub/media \( -name '*.jpg.webp' -o -name '*.jpeg.webp' -o -name '*.png.webp
 
 ## Links
 
-- [Repository](https://github.com/smcstylus/magento2-webp)
-- [Documentation](https://github.com/smcstylus/magento2-webp#readme)
-- [Changelog](https://github.com/smcstylus/magento2-webp/blob/main/CHANGELOG.md)
-- [Issues](https://github.com/smcstylus/magento2-webp/issues)
+- Repository: <https://github.com/smcstylus/magento2-webp>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/magento2-webp/issues>
 
 ## License
 
-[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+MIT. See [LICENSE](LICENSE).
+
+© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
