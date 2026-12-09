@@ -5,8 +5,8 @@
  * Runs on `Result\Page::renderResult` before the built-in full page cache stores the response, so a cached page
  * already holds the `<picture>` tags and a cache hit does no work. Only the part from `<body` on is rewritten.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-webp
  */

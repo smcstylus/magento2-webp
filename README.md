@@ -263,4 +263,4 @@ find pub/media \( -name '*.jpg.webp' -o -name '*.jpeg.webp' -o -name '*.png.webp
 
 MIT. See [LICENSE](LICENSE).
 
-© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+© Mihai-Călin SIMION · smcstylus@gmail.com · [www.smcstylus.com](https://www.smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)

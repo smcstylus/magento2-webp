@@ -5,8 +5,8 @@
  * One pass over the markup. Scripts, comments and existing `<picture>` elements are matched only to be skipped,
  * so nothing inside them is touched. The original tag is kept byte for byte inside the new `<picture>`.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-webp
  */

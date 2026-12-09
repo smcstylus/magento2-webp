@@ -2,7 +2,7 @@
     "name": "smcstylus/module-webp",
     "description": "SMCstylus WebP (Magento 2) – serves the images of pub/media as WebP through a picture element, with a WebP copy made next to each image by a background job; pages are never slowed down by a conversion.",
     "type": "magento2-module",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "license": "MIT",
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
@@ -19,15 +19,10 @@
     },
     "authors": [
         {
-            "name": "Mihai Calin Simion",
-            "email": "simion.mihai.calin@gmail.com",
-            "homepage": "https://smcstylus.com",
-            "role": "Lead Developer"
-        },
-        {
-            "name": "SMCstylus Dev Team",
-            "homepage": "https://www.smcstylus.com/",
-            "role": "Maintainer"
+            "name": "Mihai-Călin SIMION",
+            "email": "smcstylus@gmail.com",
+            "homepage": "https://www.smcstylus.com",
+            "role": "Developer"
         }
     ],
     "support": {
@@ -50,7 +45,7 @@
                 "docs": "https://github.com/smcstylus/magento2-webp#readme",
                 "changelog": "https://github.com/smcstylus/magento2-webp/blob/main/CHANGELOG.md"
             },
-            "release_date": "2026-10-26",
+            "release_date": "2026-12-09",
             "magento": {
                 "min": "2.4.6",
                 "maxTested": "2.4.6-p15"

@@ -6,8 +6,8 @@
  * `not_smaller` and `refused` rows remember the outcome so a source is not converted again until it changes;
  * `failed` rows are retried 3 times with a 1 h backoff.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-webp
  */

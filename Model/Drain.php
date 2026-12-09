@@ -6,8 +6,8 @@
  * The twin is written at `<media root>/<media path>.webp`, so the page pass finds it even when the source is a
  * symlink. The outcome of the last run is kept in the flag `smc_webp_state`.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-webp
  */

@@ -6,8 +6,8 @@
  * cwebp install, the encoder setting, the custom cwebp of env.php (configured, valid), the backlog counters, the PHP GD capabilities and the free disk space. The converter that
  * is in use right now is Chain::describe(), which may run `cwebp -version`; only the command asks for it.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-webp
  */
