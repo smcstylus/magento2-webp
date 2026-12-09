@@ -258,6 +258,7 @@ find pub/media \( -name '*.jpg.webp' -o -name '*.jpeg.webp' -o -name '*.png.webp
 - Repository: <https://github.com/smcstylus/magento2-webp>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-webp/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-webp>
 
 ## License
 
